@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compound Interest Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <div class="container">
+
+      <h1>Compound Interest Calculator</h1>
+      <p class="subtitle">See how your money grows over time</p>
+
+      <div class="card controls">
+
+        <div class="input-group">
+          <div class="input-row">
+            <label for="principal">Principal (₹)</label>
+            <span class="value-display" id="principalOut">10,000</span>
+          </div>
+          <input type="range" id="principal" min="1000" max="100000" step="1000" value="10000" />
+        </div>
+
+        <div class="input-group">
+          <div class="input-row">
+            <label for="rate">Annual Rate (%)</label>
+            <span class="value-display" id="rateOut">8%</span>
+          </div>
+          <input type="range" id="rate" min="1" max="20" step="1" value="8" />
+        </div>
+
+        <div class="input-group">
+          <div class="input-row">
+            <label for="years">Years</label>
+            <span class="value-display" id="yearsOut">20</span>
+          </div>
+          <input type="range" id="years" min="1" max="40" step="1" value="20" />
+        </div>
+
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <p class="stat-label">Final Balance</p>
+          <p class="stat-value" id="finalBalance">₹0</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Principal Invested</p>
+          <p class="stat-value" id="principalDisplay">₹0</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Interest Earned</p>
+          <p class="stat-value" id="interestEarned">₹0</p>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="legend">
+          <span class="legend-item"><span class="legend-dot blue"></span>Total Balance</span>
+          <span class="legend-item"><span class="legend-dot gray"></span>Principal Only</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="ciChart"></canvas>
+        </div>
+        <p class="formula">A = P × (1 + r)ⁿ &nbsp;|&nbsp; Compounded annually</p>
+      </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <script src="script.js"></script>
+
+  </body>
+</html>
