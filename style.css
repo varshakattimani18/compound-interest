@@ -58,10 +58,22 @@ label {
   color: #aaa;
 }
 
-.value-display {
+.text-input {
+  background: #0f1117;
+  border: 1px solid #2a2d3a;
+  border-radius: 8px;
+  color: #ffffff;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #ffffff;
+  padding: 0.3rem 0.6rem;
+  width: 120px;
+  outline: none;
+  text-align: right;
+  transition: border 0.2s;
+}
+
+.text-input:focus {
+  border-color: #3266ad;
 }
 
 input[type="range"] {
@@ -162,5 +174,9 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
   h1 {
     font-size: 1.5rem;
+  }
+
+  .text-input {
+    width: 90px;
   }
 }

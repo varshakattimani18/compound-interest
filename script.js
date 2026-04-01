@@ -2,9 +2,9 @@ const principalSlider = document.getElementById('principal');
 const rateSlider = document.getElementById('rate');
 const yearsSlider = document.getElementById('years');
 
-const principalOut = document.getElementById('principalOut');
-const rateOut = document.getElementById('rateOut');
-const yearsOut = document.getElementById('yearsOut');
+const principalText = document.getElementById('principalText');
+const rateText = document.getElementById('rateText');
+const yearsText = document.getElementById('yearsText');
 
 const finalBalanceEl = document.getElementById('finalBalance');
 const principalDisplayEl = document.getElementById('principalDisplay');
@@ -15,13 +15,16 @@ const fmt = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 let chart;
 
 function compute() {
-  const P = +principalSlider.value;
-  const r = +rateSlider.value / 100;
-  const n = +yearsSlider.value;
+  const P = parseFloat(principalText.value);
+  const r = parseFloat(rateText.value) / 100;
+  const n = parseInt(yearsText.value);
 
-  principalOut.textContent = P.toLocaleString('en-IN');
-  rateOut.textContent = rateSlider.value + '%';
-  yearsOut.textContent = n;
+  if (isNaN(P) || isNaN(r) || isNaN(n) || P <= 0 || r <= 0 || n <= 0) {
+    finalBalanceEl.textContent = '—';
+    principalDisplayEl.textContent = '—';
+    interestEarnedEl.textContent = '—';
+    return;
+  }
 
   const labels = [];
   const compoundData = [];
@@ -84,11 +87,7 @@ function compute() {
         },
         scales: {
           x: {
-            ticks: {
-              maxTicksLimit: 8,
-              font: { size: 11 },
-              color: '#666'
-            },
+            ticks: { maxTicksLimit: 8, font: { size: 11 }, color: '#666' },
             grid: { display: false }
           },
           y: {
@@ -105,8 +104,34 @@ function compute() {
   }
 }
 
-principalSlider.addEventListener('input', compute);
-rateSlider.addEventListener('input', compute);
-yearsSlider.addEventListener('input', compute);
+principalSlider.addEventListener('input', () => {
+  principalText.value = principalSlider.value;
+  compute();
+});
+
+rateSlider.addEventListener('input', () => {
+  rateText.value = rateSlider.value;
+  compute();
+});
+
+yearsSlider.addEventListener('input', () => {
+  yearsText.value = yearsSlider.value;
+  compute();
+});
+
+principalText.addEventListener('input', () => {
+  principalSlider.value = Math.min(principalText.value, 100000);
+  compute();
+});
+
+rateText.addEventListener('input', () => {
+  rateSlider.value = Math.min(rateText.value, 30);
+  compute();
+});
+
+yearsText.addEventListener('input', () => {
+  yearsSlider.value = Math.min(yearsText.value, 60);
+  compute();
+});
 
 compute();
